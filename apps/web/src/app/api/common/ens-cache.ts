@@ -99,7 +99,9 @@ function ensRPCURLs(config: Config) {
   );
   const daoRPCs =
     config.chain?.id === mainnet.id ? config.chain?.rpcs ?? [] : [];
-  return Array.from(new Set([...configuredRPCs, ...daoRPCs])).filter(Boolean);
+  return Array.from(
+    new Set([...configuredRPCs, ...daoRPCs, ...mainnet.rpcUrls.default.http])
+  ).filter(Boolean);
 }
 
 function degovGraphqlEndpoint() {
